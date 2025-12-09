@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %> | Ledgerly</title>
+  <link rel="stylesheet" href="/stylesheets/style.css">
+</head>
+<body>
+  <div class="bg-shapes">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+  <div class="container">
+    <div class="nav">
+      <div class="brand">
+        <div class="brand-badge"></div>
+        <span>Ledgerly</span>
+      </div>
+      <div class="nav-actions">
+        <a class="btn secondary" href="/dashboard">一覧へ戻る</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>詳細</h2>
+      <div class="detail">
+        <div class="detail-row">
+          <span class="muted">項目名</span>
+          <strong><%= item.event %></strong>
+        </div>
+        <div class="detail-row">
+          <span class="muted">金額</span>
+          <strong>¥<%= item.amount.toLocaleString('ja-JP') %></strong>
+        </div>
+        <div class="detail-row">
+          <span class="muted">区分</span>
+          <span class="tag <%= item.type %>"><%= item.type === 'income' ? '収入' : '支出' %></span>
+        </div>
+        <div class="detail-row">
+          <span class="muted">日付</span>
+          <span><%= new Date(item.createdAt).toLocaleDateString('ja-JP') %></span>
+        </div>
+        <div class="detail-row">
+          <span class="muted">メモ</span>
+          <span><%= item.memo || '（メモなし）' %></span>
+        </div>
+      </div>
+
+      <div class="actions" style="margin-top:16px; justify-content:space-between;">
+        <div style="display:flex; gap:10px;">
+          <a class="btn secondary" href="/items/<%= item.id %>/edit">編集</a>
+          <form method="POST" action="/items/<%= item.id %>/delete" onsubmit="return confirm('削除しますか？');">
+            <button class="btn danger" type="submit">削除</button>
+          </form>
+        </div>
+        <a class="btn" href="/items/new">＋ 新規登録</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

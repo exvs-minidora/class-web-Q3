@@ -1,0 +1,34 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+
+//schema.prisma内
+
+model User {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique    
+  password  String
+}
+
+model Item {
+  id          Int      @id @default(autoincrement())
+  userid      Int       // 収支項目を登録した人のid
+  amount      Int       // 金額
+  type        String    // 収入（Income）か支出(Expence)か入力
+  event       String    // 収支項目の名前（おやつ代、お小遣いなど）
+  memo        String?   // 詳細表示用のメモ
+  createdAt   DateTime @default(now()) //作成日時　こう記載すると作成時に自動で付与される。
+}

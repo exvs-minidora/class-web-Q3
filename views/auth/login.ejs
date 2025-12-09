@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %> | Ledgerly</title>
+  <link rel="stylesheet" href="/stylesheets/style.css">
+</head>
+<body>
+  <div class="bg-shapes">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+  <div class="container">
+    <div class="hero">
+      <div class="brand" style="justify-content:center;">
+        <div class="brand-badge"></div>
+        <span>Ledgerly</span>
+      </div>
+      <h1>ようこそ、かんたん家計簿へ。</h1>
+      <p>シンプルな入力と鮮やかなUIで、毎日の収支を一目で確認できます。</p>
+    </div>
+
+    <% if (error) { %>
+      <div class="alert"><%= error %></div>
+    <% } %>
+
+    <div class="card" style="max-width:520px;margin:0 auto;">
+      <h2>ログイン</h2>
+      <form method="POST" action="/auth/login" class="form-grid">
+        <% if (nextUrl) { %>
+          <input type="hidden" name="next" value="<%= nextUrl %>">
+        <% } %>
+        <div class="field">
+          <label for="email">メールアドレス</label>
+          <input id="email" name="email" type="email" placeholder="you@example.com" required>
+        </div>
+        <div class="field">
+          <label for="password">パスワード</label>
+          <input id="password" name="password" type="password" required>
+        </div>
+        <div class="actions" style="justify-content:space-between; align-items:center;">
+          <a href="/auth/register" class="muted">新規登録はこちら</a>
+          <button class="btn" type="submit">ログイン</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

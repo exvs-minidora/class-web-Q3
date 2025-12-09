@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %> | Ledgerly</title>
+  <link rel="stylesheet" href="/stylesheets/style.css">
+</head>
+<body>
+  <div class="bg-shapes">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+  <div class="container">
+    <div class="nav">
+      <div class="brand">
+        <div class="brand-badge"></div>
+        <span>Ledgerly</span>
+      </div>
+      <div class="nav-actions">
+        <a class="btn secondary" href="/dashboard">一覧へ戻る</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><%= title %></h2>
+      <form class="form-grid" method="POST" action="<%= action %>">
+        <div class="field">
+          <label for="event">項目名</label>
+          <input id="event" name="event" type="text" value="<%= item.event %>" required placeholder="例: 給与 / ランチ">
+        </div>
+
+        <div class="field">
+          <label for="amount">金額</label>
+          <input id="amount" name="amount" type="number" min="1" value="<%= item.amount %>" required>
+        </div>
+
+        <div class="field">
+          <label>収支区分</label>
+          <div class="radio-group">
+            <label class="radio-chip">
+              <input type="radio" name="type" value="income" <%= item.type === 'income' ? 'checked' : '' %> required>
+              収入
+            </label>
+            <label class="radio-chip">
+              <input type="radio" name="type" value="expense" <%= item.type === 'expense' ? 'checked' : '' %> required>
+              支出
+            </label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="date">日付</label>
+          <input id="date" name="date" type="date" value="<%= item.createdAt ? new Date(item.createdAt).toISOString().slice(0,10) : '' %>">
+        </div>
+
+        <div class="field">
+          <label for="memo">メモ</label>
+          <textarea id="memo" name="memo" rows="3" placeholder="詳細やメモを残せます"><%= item.memo || '' %></textarea>
+        </div>
+
+        <div class="actions" style="justify-content:flex-end;">
+          <a class="btn secondary" href="/dashboard">キャンセル</a>
+          <button class="btn" type="submit"><%= submitText %></button>
+        </div>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

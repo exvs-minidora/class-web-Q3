@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %> | Ledgerly</title>
+  <link rel="stylesheet" href="/stylesheets/style.css">
+</head>
+<body>
+  <div class="bg-shapes">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+  <div class="container">
+    <div class="hero">
+      <div class="brand" style="justify-content:center;">
+        <div class="brand-badge"></div>
+        <span>Ledgerly</span>
+      </div>
+      <h1>まずはアカウントを作成</h1>
+      <p>メールとパスワードだけで、すぐに収支管理を始められます。</p>
+    </div>
+
+    <% if (error) { %>
+      <div class="alert"><%= error %></div>
+    <% } %>
+
+    <div class="card" style="max-width:520px;margin:0 auto;">
+      <h2>新規登録</h2>
+      <form method="POST" action="/auth/register" class="form-grid">
+        <div class="field">
+          <label for="email">メールアドレス</label>
+          <input id="email" name="email" type="email" placeholder="you@example.com" required>
+        </div>
+        <div class="field">
+          <label for="password">パスワード</label>
+          <input id="password" name="password" type="password" required>
+        </div>
+        <div class="actions" style="justify-content:space-between; align-items:center;">
+          <a href="/auth/login" class="muted">ログインに戻る</a>
+          <button class="btn" type="submit">登録する</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %> | Ledgerly</title>
+  <link rel="stylesheet" href="/stylesheets/style.css">
+</head>
+<body>
+  <div class="bg-shapes">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <div class="container">
+    <div class="nav">
+      <div class="brand">
+        <div class="brand-badge"></div>
+        <span>Ledgerly</span>
+      </div>
+      <div class="nav-actions">
+        <div class="pill"><%= currentUser ? currentUser.email : '' %></div>
+        <form method="POST" action="/auth/logout">
+          <button class="btn secondary" type="submit">ログアウト</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="summary">
+        <div class="summary-card">
+          <h3>総収入</h3>
+          <div class="value" style="color:var(--success);">¥<%= totals.income.toLocaleString('ja-JP') %></div>
+        </div>
+        <div class="summary-card">
+          <h3>総支出</h3>
+          <div class="value" style="color:var(--danger);">¥<%= totals.expense.toLocaleString('ja-JP') %></div>
+        </div>
+        <div class="summary-card">
+          <h3>残高</h3>
+          <div class="value">¥<%= balance.toLocaleString('ja-JP') %></div>
+        </div>
+      </div>
+
+      <form class="filters" method="GET" action="/dashboard">
+        <select class="select" name="type">
+          <option value="all" <%= filters.type === 'all' ? 'selected' : '' %>>すべて</option>
+          <option value="income" <%= filters.type === 'income' ? 'selected' : '' %>>収入のみ</option>
+          <option value="expense" <%= filters.type === 'expense' ? 'selected' : '' %>>支出のみ</option>
+        </select>
+        <input class="input" type="date" name="startDate" value="<%= filters.startDate %>" aria-label="開始日">
+        <input class="input" type="date" name="endDate" value="<%= filters.endDate %>" aria-label="終了日">
+        <button class="btn secondary" type="submit">フィルタ</button>
+        <a class="btn" href="/items/new">＋ 新規登録</a>
+      </form>
+
+      <div class="list">
+        <% if (items.length === 0) { %>
+          <div class="alert">まだ項目がありません。右上の「新規登録」から追加してください。</div>
+        <% } %>
+
+        <% items.forEach(function(item) { %>
+          <div class="item-row">
+            <div class="item-title"><a href="/items/detail?id=<%= item.id %>"><%= item.event %></a></div>
+            <div class="amount">¥<%= item.amount.toLocaleString('ja-JP') %></div>
+            <div class="tag <%= item.type %>">
+              <%= item.type === 'income' ? '収入' : '支出' %>
+            </div>
+            <div class="date"><%= new Date(item.createdAt).toLocaleDateString('ja-JP') %></div>
+            <div class="item-actions" style="display:flex;gap:6px;justify-content:flex-end;">
+              <a class="btn secondary" style="padding:8px 12px;" href="/items/<%= item.id %>/edit">編集</a>
+              <form method="POST" action="/items/<%= item.id %>/delete" onsubmit="return confirm('削除しますか？');">
+                <button class="btn danger" style="padding:8px 12px;" type="submit">削除</button>
+              </form>
+            </div>
+          </div>
+        <% }); %>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
